@@ -93,6 +93,15 @@ st.write("Hello")
 
 
 
-
+githubでpyファイルをアップロードしたい時
 
 github：googleアカウントのtailang767でログインできる
+new repositoryでリポジトリ名はなんでもいい
+pyファイルとrequirements.txtというものが入ったフォルダをどこかに用意
+ターミナルを立ち上げ、そのフォルダ内の場所に移動、下記コードを実行
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/ユーザー名/リポジトリ名.git
+git push -u origin main
