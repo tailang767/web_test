@@ -1,0 +1,98 @@
+PythonファイルをGitHub経由で「外からスマホで使えるWebアプリ」にする流れは、ざっくり言うとこうです👇
+
+① GitHubにコードを置く → ② Web公開できるサービスに接続 → ③ URLでアクセス
+
+一番ラクで現実的な方法を、初心者でも詰まらない順で説明します。
+
+🔰 一番おすすめ：Renderで公開（無料・簡単）
+① GitHubにアップロード
+まずはコードをGitHubに置く
+GitHub にログイン
+新しいリポジトリ作成
+.py ファイルをアップロード
+※ローカルからなら
+
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/ユーザー名/リポジトリ名.git
+git push -u origin main
+
+② Webアプリ用にする（Flask）
+普通の.pyはそのままではWeb化できないので、軽くラップする
+
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Hello World"
+
+if __name__ == "__main__":
+    app.run()
+
+必要ファイル👇
+requirements.txt
+
+flask
+gunicorn
+
+③ Renderに接続
+Render にログイン
+「New Web Service」
+GitHubと連携
+リポジトリ選択
+設定👇
+
+Build Command
+pip install -r requirements.txt
+Start Command
+gunicorn app:app
+
+※ app.py の app を指定してる
+
+④ 公開URLが発行される
+→ スマホからアクセスすれば使える
+🔁 GitHub経由の仕組み（理解用）
+GitHubは「置き場」であって、実行はしない
+
+GitHub（コード保存）
+　↓
+Render（実行サーバー）
+　↓
+
+URL発行 → スマホでアクセス
+
+🔥 よくある詰まりポイント
+これかなり重要👇
+❌ そのままのPythonは動かない
+→ Webフレームワーク（Flaskなど）が必要
+❌ ローカルのファイルパス使ってる
+open("C:/Users/〜")
+→ サーバーでは存在しない
+❌ printだけの処理
+→ Webは「return」で表示する必要あり
+
+🔄 もっと簡単な代替（用途次第）
+Streamlit（UI簡単）
+pip install streamlit
+import streamlit as st
+st.write("Hello")
+→ Streamlit
+→ Render or Streamlit Community Cloud で公開
+
+🧠 どれ選べばいい？
+目的別👇
+とにかく簡単 → Streamlit
+自由度高くしたい → Flask + Render
+本格アプリ → Django
+
+
+
+
+
+
+
+github：googleアカウントのtailang767でログインできる
